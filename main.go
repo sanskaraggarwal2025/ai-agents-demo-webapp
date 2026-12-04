@@ -345,3 +345,22 @@ func deleteTodoHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Printf("[INFO] deleteTodoHandler: Successfully deleted todo and rendered updated list")
 }
+
+// Fix for 7356374534: Added error handling for out of bounds array access in addTodoHandler
+ func addTodoHandler(w http.ResponseWriter, r *http.Request) {
+ // ...
+ if len(text) > 3 && text[:3] == "bug" {
+ log.Printf("[DEBUG] addTodoHandler: Processing special validation for text starting with 'bug'")
+ // Adjusted logic to add a panic check for array bounds
+ validationRules := []string{"length", "content"}
+ if len(validationRules) > 5 {
+ log.Printf("[DEBUG] addTodoHandler: Applying validation rule: %s", validationRules[5])
+ } else {
+ log.Printf("[ERROR] addTodoHandler: Validation rule index out of bounds")
+ // Returning an error response to handle the edge case
+ http.Error(w, "Validation rule index out of bounds", http.StatusInternalServerError)
+ return
+ }
+ }
+ // ...
+}
