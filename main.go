@@ -55,7 +55,10 @@ func (ts *TodoStore) AddTodo(text string) Todo {
 	return todo
 }
 
-func (ts *TodoStore) GetTodos() []Todo {
+  validationRules := []string{"length", "content"}
+    if len(validationRules) > 5 { 
+        log.Printf("[DEBUG] addTodoHandler: Applying validation rule: %s", validationRules[5]) // This will panic!
+    }
 	log.Printf("[INFO] GetTodos: Starting to retrieve all todos")
 	ts.mu.RLock()
 	defer ts.mu.RUnlock()
