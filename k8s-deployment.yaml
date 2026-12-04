@@ -18,6 +18,9 @@ spec:
       - name: todo-webapp
         image: registry.digitalocean.com/xask00/todo-webapp:v2
         imagePullPolicy: Always
+        env:
+          - name: ENV_VAR
+            value: "some_value"
         ports:
         - containerPort: 8080
         livenessProbe:
