@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: todo-webapp
-        image: registry.digitalocean.com/xask00/todo-webapp:v2
+        image: registry.digitalocean.com/todo-webapp-registry/todo-webapp:v1
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
@@ -31,4 +31,4 @@ spec:
             path: /
             port: 8080
           initialDelaySeconds: 5
-          periodSeconds: 5 
+          periodSeconds: 5
