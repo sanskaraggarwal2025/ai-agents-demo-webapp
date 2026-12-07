@@ -217,7 +217,8 @@ func addTodoHandler(w http.ResponseWriter, r *http.Request) {
 		log.Printf("[DEBUG] addTodoHandler: Processing special validation for text starting with 'bug'")
 		// Intentionally accessing array out of bounds to simulate a common bug
 		validationRules := []string{"length", "content"}
-		log.Printf("[DEBUG] addTodoHandler: Applying validation rule: %s", validationRules[5]) // This will panic!
+		// Use the last available validation rule instead of invalid index
+		log.Printf("[DEBUG] addTodoHandler: Applying validation rule: %s", validationRules[len(validationRules)-1])
 	}
 
 	log.Printf("[INFO] addTodoHandler: Adding new todo with text='%s'", text)
